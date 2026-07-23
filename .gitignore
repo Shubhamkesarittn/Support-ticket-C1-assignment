@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+*.db
+*.db-journal
+.DS_Store
+coverage/
+.vite/
+*.log
+.turbo/
+*.tsbuildinfo
+src/backend/prisma/*.db
+src/backend/prisma/*.db-journal
+database/*.db
+database/*.db-journal

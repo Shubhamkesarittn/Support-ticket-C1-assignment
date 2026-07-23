@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  name             String
+  email            String    @unique
+  role             String
+  passwordHash     String
+  createdTickets   Ticket[]  @relation("CreatedBy")
+  assignedTickets  Ticket[]  @relation("AssignedTo")
+  comments         Comment[]
+}
+
+model Ticket {
+  id           String    @id @default(cuid())
+  title        String
+  description  String
+  priority     String
+  status       String    @default("Open")
+  assignedToId String?
+  createdById  String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  assignedTo   User?     @relation("AssignedTo", fields: [assignedToId], references: [id])
+  createdBy    User      @relation("CreatedBy", fields: [createdById], references: [id])
+  comments     Comment[]
+}
+
+model Comment {
+  id          String   @id @default(cuid())
+  ticketId    String
+  message     String
+  createdById String
+  createdAt   DateTime @default(now())
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  createdBy   User     @relation(fields: [createdById], references: [id])
+}

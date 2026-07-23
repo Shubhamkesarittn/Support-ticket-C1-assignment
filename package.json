@@ -1,0 +1,23 @@
+{
+  "name": "support-ticket-c1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Support Ticket Management System — AI Practical Assessment (Core)",
+  "workspaces": [
+    "src/backend",
+    "src/frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=@support-ticket/backend",
+    "dev:frontend": "npm run dev --workspace=@support-ticket/frontend",
+    "build": "npm run build --workspace=@support-ticket/backend && npm run build --workspace=@support-ticket/frontend",
+    "db:migrate": "npm run db:migrate --workspace=@support-ticket/backend",
+    "db:seed": "npm run db:seed --workspace=@support-ticket/backend",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "test": "npm run test --workspace=@support-ticket/backend",
+    "test:integration": "npm run test --workspace=@support-ticket/backend"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
